@@ -28,12 +28,12 @@ export function SiteFooter({ settings }: SiteFooterProps) {
     ];
 
     // Get values from settings
-    const siteName = getSetting('general', 'site_name', 'E-Club Store');
+    const siteName = getSetting('general', 'site_name', 'Entrepreneurs Club of Bangladesh (E-Club)');
     const siteLogo = getSetting('general', 'site_logo', '');
     const logoSrc = siteLogo ? `/storage/${siteLogo}` : '/logo-green.png';
-    const siteDescription = getSetting('general', 'site_description', 'Premium quality e-club for your home and office. We bring comfort and style to your living spaces.');
+    const siteDescription = getSetting('general', 'site_description', 'A nationwide community of business owners, entrepreneurs, and professionals in Bangladesh.');
     const contactPhone = getSetting('contact', 'contact_phone') || getSetting('contact', 'phone', '+880 1234-567890');
-    const contactEmail = getSetting('contact', 'contact_email') || getSetting('contact', 'email', 'info@furniturestore.com');
+    const contactEmail = getSetting('contact', 'contact_email') || getSetting('contact', 'email', 'contact@eclub.org.bd');
     const contactAddress = getSetting('contact', 'contact_address') || getSetting('contact', 'address', 'Dhaka, Bangladesh');
     const socialFacebook = getSetting('social', 'social_facebook') || getSetting('social', 'facebook');
     const socialInstagram = getSetting('social', 'social_instagram') || getSetting('social', 'instagram');
@@ -43,55 +43,55 @@ export function SiteFooter({ settings }: SiteFooterProps) {
 
     // Footer section titles from settings (keys match admin settings)
     const followUsTitle = getSetting('footer', 'footer_follow_us_title') || getSetting('footer', 'follow_us_title', 'Follow Us');
-    const quickLinksTitle = getSetting('footer', 'footer_quick_links_title') || getSetting('footer', 'quick_links_title', 'Quick Links');
-    const customerServiceTitle = getSetting('footer', 'footer_customer_service_title') || getSetting('footer', 'customer_service_title', 'Customer Service');
-    const informationTitle = getSetting('footer', 'footer_information_title') || getSetting('footer', 'information_title', 'Information');
-    const paymentTitle = getSetting('footer', 'footer_payment_title') || getSetting('footer', 'payment_title', 'Secure Payment Methods');
+    const quickLinksTitle = getSetting('footer', 'footer_quick_links_title') || getSetting('footer', 'quick_links_title', 'Explore');
+    const customerServiceTitle = getSetting('footer', 'footer_customer_service_title') || getSetting('footer', 'customer_service_title', 'Members');
+    const informationTitle = getSetting('footer', 'footer_information_title') || getSetting('footer', 'information_title', 'Resources');
+    const paymentTitle = getSetting('footer', 'footer_payment_title') || getSetting('footer', 'payment_title', 'Partners & Support');
     const copyrightText = getSetting('footer', 'footer_copyright') || getSetting('footer', 'copyright_text', '');
 
     // Footer link labels from settings
     const linkHome = getSetting('footer', 'footer_link_home') || getSetting('footer', 'link_home', 'Home');
-    const linkProducts = getSetting('footer', 'footer_link_products') || getSetting('footer', 'link_products', 'All Products');
-    const linkCategories = getSetting('footer', 'footer_link_categories') || getSetting('footer', 'link_categories', 'Categories');
-    const linkAbout = getSetting('footer', 'footer_link_about') || getSetting('footer', 'link_about', 'About Us');
-    const linkContact = getSetting('footer', 'footer_link_contact') || getSetting('footer', 'link_contact', 'Contact Us');
+    const linkProducts = getSetting('footer', 'footer_link_products') || getSetting('footer', 'link_products', 'Membership');
+    const linkCategories = getSetting('footer', 'footer_link_categories') || getSetting('footer', 'link_categories', 'Programs & Events');
+    const linkAbout = getSetting('footer', 'footer_link_about') || getSetting('footer', 'link_about', 'About E-Club');
+    const linkContact = getSetting('footer', 'footer_link_contact') || getSetting('footer', 'link_contact', 'Contact');
     const linkHelp = getSetting('footer', 'footer_link_help') || getSetting('footer', 'link_help', 'Help Center');
-    const linkAccount = getSetting('footer', 'footer_link_account') || getSetting('footer', 'link_account', 'My Account');
-    const linkOrderTracking = getSetting('footer', 'footer_link_order_tracking') || getSetting('footer', 'link_order_tracking', 'Order Tracking');
-    const linkWishlist = getSetting('footer', 'footer_link_wishlist') || getSetting('footer', 'link_wishlist', 'Wishlist');
-    const linkShipping = getSetting('footer', 'footer_link_shipping') || getSetting('footer', 'link_shipping', 'Shipping Policy');
-    const linkReturns = getSetting('footer', 'footer_link_returns') || getSetting('footer', 'link_returns', 'Returns & Exchanges');
+    const linkAccount = getSetting('footer', 'footer_link_account') || getSetting('footer', 'link_account', 'Member Dashboard');
+    const linkOrderTracking = getSetting('footer', 'footer_link_order_tracking') || getSetting('footer', 'link_order_tracking', 'Projects & Initiatives');
+    const linkWishlist = getSetting('footer', 'footer_link_wishlist') || getSetting('footer', 'link_wishlist', 'Certificates');
+    const linkShipping = getSetting('footer', 'footer_link_shipping') || getSetting('footer', 'link_shipping', 'Resources');
+    const linkReturns = getSetting('footer', 'footer_link_returns') || getSetting('footer', 'link_returns', 'Our Impact');
     const linkFaqs = getSetting('footer', 'footer_link_faqs') || getSetting('footer', 'link_faqs', 'FAQs');
     const linkPrivacy = getSetting('footer', 'footer_link_privacy') || getSetting('footer', 'link_privacy', 'Privacy Policy');
     const linkTerms = getSetting('footer', 'footer_link_terms') || getSetting('footer', 'link_terms', 'Terms & Conditions');
-    const linkWarranty = getSetting('footer', 'footer_link_warranty') || getSetting('footer', 'link_warranty', 'Warranty Information');
-    const linkCare = getSetting('footer', 'footer_link_care') || getSetting('footer', 'link_care', 'Care & Maintenance');
-    const linkStores = getSetting('footer', 'footer_link_stores') || getSetting('footer', 'link_stores', 'Store Locator');
+    const linkWarranty = getSetting('footer', 'footer_link_warranty') || getSetting('footer', 'link_warranty', 'Code of Conduct');
+    const linkCare = getSetting('footer', 'footer_link_care') || getSetting('footer', 'link_care', 'Member Guide');
+    const linkStores = getSetting('footer', 'footer_link_stores') || getSetting('footer', 'link_stores', 'District Chapters');
 
     // Link URLs from settings
     const linkHomeUrl = getSetting('footer', 'footer_link_home_url', '/');
-    const linkProductsUrl = getSetting('footer', 'footer_link_products_url', '/products');
-    const linkCategoriesUrl = getSetting('footer', 'footer_link_categories_url', '/categories');
+    const linkProductsUrl = getSetting('footer', 'footer_link_products_url', '/register');
+    const linkCategoriesUrl = getSetting('footer', 'footer_link_categories_url', '/#programs');
     const linkAboutUrl = getSetting('footer', 'footer_link_about_url', '/about');
     const linkContactUrl = getSetting('footer', 'footer_link_contact_url', '/contact');
     const linkHelpUrl = getSetting('footer', 'footer_link_help_url', '/help');
     const linkAccountUrl = getSetting('footer', 'footer_link_account_url', '/account');
-    const linkOrderTrackingUrl = getSetting('footer', 'footer_link_order_tracking_url', '/account/orders');
-    const linkWishlistUrl = getSetting('footer', 'footer_link_wishlist_url', '/account/wishlist');
-    const linkShippingUrl = getSetting('footer', 'footer_link_shipping_url', '/shipping');
-    const linkReturnsUrl = getSetting('footer', 'footer_link_returns_url', '/returns');
+    const linkOrderTrackingUrl = getSetting('footer', 'footer_link_order_tracking_url', '/projects');
+    const linkWishlistUrl = getSetting('footer', 'footer_link_wishlist_url', '/#certificate');
+    const linkShippingUrl = getSetting('footer', 'footer_link_shipping_url', '/help');
+    const linkReturnsUrl = getSetting('footer', 'footer_link_returns_url', '/projects');
     const linkFaqsUrl = getSetting('footer', 'footer_link_faqs_url', '/faqs');
     const linkPrivacyUrl = getSetting('footer', 'footer_link_privacy_url', '/privacy');
     const linkTermsUrl = getSetting('footer', 'footer_link_terms_url', '/terms');
-    const linkWarrantyUrl = getSetting('footer', 'footer_link_warranty_url', '/warranty');
-    const linkCareUrl = getSetting('footer', 'footer_link_care_url', '/care');
-    const linkStoresUrl = getSetting('footer', 'footer_link_stores_url', '/stores');
+    const linkWarrantyUrl = getSetting('footer', 'footer_link_warranty_url', '/terms');
+    const linkCareUrl = getSetting('footer', 'footer_link_care_url', '/faqs');
+    const linkStoresUrl = getSetting('footer', 'footer_link_stores_url', '/#districts');
 
     // Visibility toggles
     const showQuickLinks = getSetting('footer', 'footer_show_quick_links', '1') !== '0';
     const showCustomerService = getSetting('footer', 'footer_show_customer_service', '1') !== '0';
     const showInformation = getSetting('footer', 'footer_show_information', '1') !== '0';
-    const showPaymentMethods = getSetting('footer', 'footer_show_payment_methods', '1') !== '0';
+    const showPaymentMethods = getSetting('footer', 'footer_show_payment_methods', '0') !== '0';
     const showSocialLinks = getSetting('footer', 'footer_show_social_links', '1') !== '0';
 
     return (

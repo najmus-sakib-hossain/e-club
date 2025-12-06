@@ -61,137 +61,67 @@ function buildNavigationStructure(navigation: NavigationMenu[]): Record<string, 
 
 // Default navigation structure (fallback)
 const defaultNavigationStructure: Record<string, Record<string, string[]>> = {
-    'Tables & Desks': {
-        'Family Tables & Desks': [
-            'Study Tables',
-            'Dining Tables',
-            'Dressing Tables',
-            'Computer Tables',
-            'Gaming Tables',
-            "Kid's Tables",
-        ],
-        'Business Tables & Desks': [
-            'Executive Desks',
-            'Workstations',
-            'Conference Tables',
-            'Reception Desks',
-            'Speech Podium (Lectern)',
-            'Class Room Tables',
-            'Restaurant Tables',
-        ],
-        'Multipurpose Tables': [
-            'Height Adjustable Tables',
-            'Side Tables',
-            'Center Tables',
-            'Round Tables',
-            'Portable Tables',
-            'Standing Tables',
-            'Overbed Tables',
-            'L-Shape Tables',
-            'Space Saving Tables',
-        ],
-        'Accessories & Components': [
-            'Footrests',
-            'Power Managements',
-            'Monitor Arm',
-            'Keyboard Trays',
-            'CPU Stands',
-            'Table Tops',
+    'Home': {
+        'Welcome': [
+            'Overview',
+            'Latest Updates',
+            'Join Now',
         ],
     },
-    'Beds & Mattresses': {
-        'Beds': [
-            'King Size Beds',
-            'Queen Size Beds',
-            'Single Beds',
-            'Bunk Beds',
-            'Sofa Cum Beds',
+    'Committee': {
+        'Leadership': [
+            'Advisory Council',
+            'Governing Body',
+            'Standing Committee',
         ],
-        'Mattresses': [
-            'Memory Foam',
-            'Spring Mattress',
-            'Orthopedic Mattress',
-        ],
-        'Bedroom E-Club': [
-            'Wardrobes',
-            'Nightstands',
-            'Dressers',
+        'Representation': [
+            'Women Entrepreneur',
+            'District Chapters',
+            'Founders & EC Members',
         ],
     },
-    'Chairs': {
-        'Office Chairs': [
-            'Executive Chairs',
-            'Ergonomic Chairs',
-            'Mesh Chairs',
-            'Task Chairs',
-            'Gaming Chairs',
+    'Membership': {
+        'Pathways': [
+            'General Members',
+            'EC Members',
+            'Women Entrepreneurs',
         ],
-        'Home Chairs': [
-            'Dining Chairs',
-            'Lounge Chairs',
-            'Accent Chairs',
-            'Rocking Chairs',
-        ],
-        'Seating': [
-            'Bar Stools',
-            'Counter Stools',
-            'Ottomans',
-            'Benches',
+        'Credentials': [
+            'Membership Certificate',
+            'Benefits',
+            'Mentorship',
         ],
     },
-    'Sofas': {
-        'Living Room Sofas': [
-            'Sectional Sofas',
-            'L-Shaped Sofas',
-            'Recliners',
-            'Loveseats',
-            'Sleeper Sofas',
+    'Programs': {
+        'Engagement': [
+            'Events & Meetups',
+            'Workshops & Training',
+            'Mentorship Circles',
         ],
-        'Materials': [
-            'Leather Sofas',
-            'Fabric Sofas',
-            'Velvet Sofas',
+        'Impact': [
+            'Projects',
+            'Social Impact',
+            'Policy & Advocacy',
         ],
     },
-    'Storage': {
-        'Living Room Storage': [
-            'TV Units',
-            'Bookshelves',
-            'Display Cabinets',
-            'Shoe Racks',
+    'Media': {
+        'Stories': [
+            'Member Stories',
+            'News & Updates',
+            'Gallery',
         ],
-        'Office Storage': [
-            'Filing Cabinets',
-            'Office Shelves',
-            'Lockers',
-        ],
-        'Bedroom Storage': [
-            'Wardrobes',
-            'Chest of Drawers',
-            'Closet Organizers',
+        'Resources': [
+            'Press Kit',
+            'Downloads',
         ],
     },
-    'Series': {
-        'Popular Series': [
-            'Modern Collection',
-            'Classic Collection',
-            'Minimalist Series',
-            'Industrial Series',
+    'Contact': {
+        'Connect': [
+            'Contact Us',
+            'Visit Office',
+            'Support Desk',
         ],
     },
-    'Others': {
-        'Accessories': [
-            'Mirrors',
-            'Rugs',
-            'Lighting',
-            'Decor',
-        ],
-        'Outdoor': [
-            'Garden E-Club',
-            'Patio Sets',
-            'Outdoor Chairs',
-        ],
-    }
 };
 
 export function SiteHeader({ settings, categories = [] }: SiteHeaderProps) {
@@ -269,8 +199,8 @@ export function SiteHeader({ settings, categories = [] }: SiteHeaderProps) {
     const headerMeetingAvailabilityUrl = getSetting('header', 'header_meeting_availability_url', '/meeting/availability');
 
     // Feature toggles
-    const headerWishlistVisible = getSetting('header', 'header_wishlist_visible', '1') === '1';
-    const headerCartVisible = getSetting('header', 'header_cart_visible', '1') === '1';
+    const headerWishlistVisible = getSetting('header', 'header_wishlist_visible', '0') === '1';
+    const headerCartVisible = getSetting('header', 'header_cart_visible', '0') === '1';
 
     const handleMouseEnter = (key: string) => {
         if (timeoutRef.current) {
@@ -386,10 +316,10 @@ export function SiteHeader({ settings, categories = [] }: SiteHeaderProps) {
                                     </Link>
                                     <nav className="flex flex-col gap-2">
                                         <Link
-                                            href="/products"
+                                            href="/"
                                             className="text-base font-medium py-2 border-b"
                                         >
-                                            All E-Club
+                                            Home
                                         </Link>
                                         {navItems.map((item) => (
                                             <div key={item} className="border-b pb-2">
@@ -398,15 +328,18 @@ export function SiteHeader({ settings, categories = [] }: SiteHeaderProps) {
                                                     {Object.entries(navigationStructure[item] || {}).map(([category, items]) => (
                                                         <div key={category} className="mb-2">
                                                             <p className="text-sm text-muted-foreground font-medium">{category}</p>
-                                                            {items.slice(0, 3).map((subItem) => (
-                                                                <Link
-                                                                    key={subItem}
-                                                                    href={`/products?category=${subItem.toLowerCase().replace(/\s+/g, '-')}`}
-                                                                    className="block text-sm py-1 text-muted-foreground hover:text-primary"
-                                                                >
-                                                                    {subItem}
-                                                                </Link>
-                                                            ))}
+                                                            {items.slice(0, 3).map((subItem) => {
+                                                                const slug = subItem.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+                                                                return (
+                                                                    <Link
+                                                                        key={subItem}
+                                                                        href={`/#${slug}`}
+                                                                        className="block text-sm py-1 text-muted-foreground hover:text-primary"
+                                                                    >
+                                                                        {subItem}
+                                                                    </Link>
+                                                                );
+                                                            })}
                                                         </div>
                                                     ))}
                                                 </div>
@@ -431,7 +364,7 @@ export function SiteHeader({ settings, categories = [] }: SiteHeaderProps) {
                                 className="relative w-full flex items-center h-10 rounded-md border border-input bg-background px-4 text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
                             >
                                 <Search className="mr-2 h-4 w-4" />
-                                <span className="flex-1 text-left">Search products...</span>
+                                <span className="flex-1 text-left">Search E-Club</span>
                                 <kbd className="pointer-events-none hidden h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium opacity-100 sm:flex">
                                     <span className="text-xs">⌘</span>K
                                 </kbd>
@@ -674,12 +607,12 @@ export function SiteHeader({ settings, categories = [] }: SiteHeaderProps) {
             <nav className="bg-primary hidden lg:block relative">
                 <div className="container mx-auto px-4">
                     <div className="flex items-center h-12">
-                        {/* All E-Club */}
+                        {/* Home */}
                         <Link
-                            href="/products"
+                            href="/"
                             className="px-4 h-full flex items-center text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
                         >
-                            All E-Club
+                            Home
                         </Link>
 
                         {/* Navigation Items with Dropdowns */}
@@ -727,16 +660,19 @@ export function SiteHeader({ settings, categories = [] }: SiteHeaderProps) {
                                             {category}
                                         </h3>
                                         <ul className="space-y-2">
-                                            {items.map((subItem) => (
-                                                <li key={subItem}>
-                                                    <Link
-                                                        href={`/products?category=${subItem.toLowerCase().replace(/\s+/g, '-')}`}
-                                                        className="text-sm text-muted-foreground hover:text-primary hover:underline transition-colors"
-                                                    >
-                                                        {subItem}
-                                                    </Link>
-                                                </li>
-                                            ))}
+                                            {items.map((subItem) => {
+                                                const slug = subItem.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+                                                return (
+                                                    <li key={subItem}>
+                                                        <Link
+                                                            href={`/#${slug}`}
+                                                            className="text-sm text-muted-foreground hover:text-primary hover:underline transition-colors"
+                                                        >
+                                                            {subItem}
+                                                        </Link>
+                                                    </li>
+                                                );
+                                            })}
                                         </ul>
                                     </div>
                                 ))}
@@ -751,20 +687,23 @@ export function SiteHeader({ settings, categories = [] }: SiteHeaderProps) {
                 <div className="container mx-auto px-4">
                     <div className="flex items-center h-10 overflow-x-auto scrollbar-hide gap-1">
                         <Link
-                            href="/products"
+                            href="/"
                             className="px-3 h-full flex items-center text-xs font-medium text-primary-foreground whitespace-nowrap"
                         >
-                            All
+                            Home
                         </Link>
-                        {navItems.slice(0, 5).map((item) => (
-                            <Link
-                                key={item}
-                                href={`/products?type=${item.toLowerCase().replace(/\s+/g, '-')}`}
-                                className="px-3 h-full flex items-center text-xs font-medium text-primary-foreground whitespace-nowrap"
-                            >
-                                {item.split(' ')[0]}
-                            </Link>
-                        ))}
+                        {navItems.slice(0, 5).map((item) => {
+                            const slug = item.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+                            return (
+                                <Link
+                                    key={item}
+                                    href={`/#${slug}`}
+                                    className="px-3 h-full flex items-center text-xs font-medium text-primary-foreground whitespace-nowrap"
+                                >
+                                    {item.split(' ')[0]}
+                                </Link>
+                            );
+                        })}
                     </div>
                 </div>
             </nav>
